@@ -1,0 +1,383 @@
+[
+  {
+    "id": "A-01",
+    "input": {
+      "operation": "reply-visibility",
+      "cases": [
+        {"phase": "generating", "content": "", "thinkingMessages": []},
+        {"phase": "generating", "content": "", "thinkingMessages": ["先按通勤筛选。", "再对照租金。", "  "], "validRecommendationCount": 1},
+        {"phase": "recovering", "content": "", "thinkingMessages": []},
+        {"phase": "completed", "content": "您已取消对话", "thinkingMessages": ["先按通勤筛选。"]},
+        {"name": "历史中的取消回复", "phase": "completed", "content": "对话已取消", "thinkingMessages": []},
+        {"phase": "completed", "content": "普通正文", "thinkingMessages": [], "expandThinking": true},
+        {"phase": "completed", "content": "找到几套房源。", "thinkingMessages": ["先按通勤筛选。"], "validRecommendationCount": 4},
+        {"phase": "completed", "content": "", "thinkingMessages": [], "validRecommendationCount": 1},
+        {"phase": "completed", "content": "", "thinkingMessages": ["先按通勤筛选。"], "validRecommendationCount": 0},
+        {"phase": "completed", "content": "", "thinkingMessages": [], "validRecommendationCount": 0}
+      ]
+    },
+    "expected": {
+      "cases": [
+        {"visibleContent": null, "foldedThinkingText": "正在思考...", "expandedThinkingMessages": ["正在思考..."], "showGenerationFeedback": true, "showRecommendations": false},
+        {"visibleContent": null, "foldedThinkingText": "再对照租金。", "expandedThinkingMessages": ["先按通勤筛选。", "再对照租金。"], "showGenerationFeedback": true, "showRecommendations": false},
+        {"visibleContent": null, "foldedThinkingText": "正在思考...", "expandedThinkingMessages": ["正在思考..."], "showGenerationFeedback": true, "showRecommendations": false},
+        {"visibleContent": "您已取消对话", "bodyStyle": "markdown", "hasExpandableThinking": true, "showGenerationFeedback": false, "showCancellationBadge": false},
+        {"visibleContent": "对话已取消", "bodyStyle": "markdown", "hasExpandableThinking": false, "showGenerationFeedback": false, "showCancellationBadge": false},
+        {"visibleContent": "普通正文", "bodyStyle": "markdown", "hasExpandableThinking": false, "showReplyLabel": false, "showReplyDivider": false},
+        {"visibleContent": "找到几套房源。", "hasExpandableThinking": true, "thinkingExpanded": false, "visibleRecommendationCount": 4},
+        {"visibleContent": null, "hasExpandableThinking": false, "visibleRecommendationCount": 1},
+        {"visibleContent": null, "hasExpandableThinking": true, "thinkingExpanded": false, "visibleRecommendationCount": 0},
+        {"showBubbleContent": false}
+      ]
+    }
+  },
+  {
+    "id": "A-20",
+    "input": {
+      "operation": "foreground-recovery",
+      "generatingReply": {
+        "replyKey": "local-reply-01", "phase": "generating", "content": "",
+        "thinkingMessages": ["先按通勤筛选。", "再对照租金。"], "propertyRecommendations": []
+      },
+      "cases": [
+        {
+          "expandThinking": true,
+          "recoveringReply": {
+            "replyKey": "local-reply-01",
+            "phase": "recovering",
+            "content": "",
+            "thinkingMessages": ["先按通勤筛选。", "再对照租金。"],
+            "propertyRecommendations": []
+          },
+          "completedReply": {
+            "replyKey": "local-reply-01",
+            "phase": "completed",
+            "messageId": "assistant-message-01",
+            "content": "找到几套房源。",
+            "thinkingMessages": ["先按通勤筛选。", "再对照租金。", "检查房屋配置。", "整理推荐顺序。"],
+            "propertyRecommendations": [
+              {
+                "id": "recovery-recommendation-1", "apartmentId": "apartment-01",
+                "unitId": "recovery-unit-1", "roomtypeId": "", "source": "unit",
+                "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+                "price": "0", "areaMin": null, "areaMax": null, "match": null,
+                "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+              },
+              {
+                "id": "recovery-recommendation-2", "apartmentId": "apartment-01",
+                "unitId": "recovery-unit-2", "roomtypeId": "", "source": "unit",
+                "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+                "price": "0", "areaMin": null, "areaMax": null, "match": null,
+                "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+              },
+              {
+                "id": "recovery-recommendation-3", "apartmentId": "apartment-01",
+                "unitId": "recovery-unit-3", "roomtypeId": "", "source": "unit",
+                "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+                "price": "0", "areaMin": null, "areaMax": null, "match": null,
+                "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+              },
+              {
+                "id": "recovery-recommendation-4", "apartmentId": "apartment-01",
+                "unitId": "recovery-unit-4", "roomtypeId": "", "source": "unit",
+                "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "张江路 88 号", "district": "310115",
+                "price": "0", "areaMin": null, "areaMax": null, "match": null,
+                "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+              }
+            ]
+          }
+        },
+        {
+          "expandThinking": false,
+          "recoveringReply": {
+            "replyKey": "local-reply-01",
+            "phase": "recovering",
+            "content": "",
+            "thinkingMessages": ["先按通勤筛选。", "再对照租金。"],
+            "propertyRecommendations": []
+          },
+          "completedReply": {
+            "replyKey": "local-reply-01",
+            "phase": "completed",
+            "messageId": "assistant-message-01",
+            "content": "已整理好符合条件的房源。",
+            "thinkingMessages": ["先按通勤筛选。", "再对照租金。"],
+            "propertyRecommendations": [
+              {
+                "id": "recovery-recommendation-1", "apartmentId": "apartment-01",
+                "unitId": "recovery-unit-1", "roomtypeId": "", "source": "unit",
+                "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+                "price": "0", "areaMin": null, "areaMax": null, "match": null,
+                "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+              }
+            ]
+          }
+        },
+        {
+          "expandThinking": true,
+          "recoveringReply": {
+            "replyKey": "local-reply-01", "phase": "recovering", "content": "",
+            "thinkingMessages": ["先按通勤筛选。", "再对照租金。"], "propertyRecommendations": []
+          },
+          "completedReply": {
+            "replyKey": "local-reply-01", "phase": "completed", "messageId": "assistant-message-01",
+            "content": "正式正文。", "thinkingMessages": ["服务端修订后的一条。"], "propertyRecommendations": []
+          }
+        }
+      ]
+    },
+    "expected": {
+      "cases": [
+        {
+          "whileWaiting": {
+            "phase": "recovering",
+            "replyKey": "local-reply-01",
+            "thinkingExpanded": true,
+            "thinkingMessages": ["先按通勤筛选。", "再对照租金。"],
+            "visibleContent": null,
+            "visibleRecommendationCount": 0
+          },
+          "completed": {
+            "phase": "completed",
+            "replyKey": "local-reply-01",
+            "messageId": "assistant-message-01",
+            "thinkingExpanded": true,
+            "thinkingMessages": ["先按通勤筛选。", "再对照租金。", "检查房屋配置。", "整理推荐顺序。"],
+            "visibleContent": "找到几套房源。",
+            "visibleRecommendationCount": 4
+          }
+        },
+        {
+          "whileWaiting": {
+            "phase": "recovering",
+            "replyKey": "local-reply-01",
+            "thinkingExpanded": false,
+            "thinkingMessages": ["先按通勤筛选。", "再对照租金。"],
+            "foldedThinkingText": "再对照租金。",
+            "visibleContent": null,
+            "visibleRecommendationCount": 0
+          },
+          "completed": {
+            "phase": "completed",
+            "replyKey": "local-reply-01",
+            "messageId": "assistant-message-01",
+            "thinkingExpanded": false,
+            "thinkingMessages": ["先按通勤筛选。", "再对照租金。"],
+            "foldedThinkingText": "思考完成",
+            "visibleContent": "已整理好符合条件的房源。",
+            "visibleRecommendationCount": 1
+          }
+        },
+        {
+          "whileWaiting": {
+            "phase": "recovering", "replyKey": "local-reply-01", "thinkingExpanded": true,
+            "thinkingMessages": ["先按通勤筛选。", "再对照租金。"], "visibleContent": null, "visibleRecommendationCount": 0
+          },
+          "completed": {
+            "phase": "completed", "replyKey": "local-reply-01", "messageId": "assistant-message-01", "thinkingExpanded": true,
+            "thinkingMessages": ["服务端修订后的一条。"], "visibleContent": "正式正文。", "visibleRecommendationCount": 0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "A-03",
+    "input": {
+      "operation": "reply-actions",
+      "cases": [
+        {"name": "生成中", "phase": "generating", "content": "有正文", "validRecommendationCount": 1, "hasRefreshCallback": true},
+        {"name": "仅正文，提供了换一批回调", "phase": "completed", "content": "  **有正文**  ", "validRecommendationCount": 0, "hasRefreshCallback": true, "tap": "copy"},
+        {"name": "正文和有效推荐", "phase": "completed", "content": "有正文", "validRecommendationCount": 1, "hasRefreshCallback": true, "tap": "refresh"},
+        {"name": "纯推荐，空白正文和复制回调", "phase": "completed", "content": "  ", "validRecommendationCount": 1, "hasCopyCallback": true, "hasRefreshCallback": true},
+        {"name": "纯推荐，无换一批回调", "phase": "completed", "content": "", "validRecommendationCount": 1},
+        {"name": "恢复历史，正文和推荐，无换一批回调", "phase": "completed", "content": "有正文", "validRecommendationCount": 1, "hasCopyCallback": true, "tap": "copy"},
+        {"name": "仅思考历史", "phase": "completed", "thinkingMessages": ["先按通勤筛选。"], "content": "", "validRecommendationCount": 0}
+      ]
+    },
+    "expected": {
+      "cases": [
+        {"visibleActions": []},
+        {"visibleActions": ["copy"], "below": "body", "copyCallbackCalls": 0, "clipboardText": "**有正文**", "copyFeedback": "toast", "bubbleLayoutUnchanged": true},
+        {"visibleActions": ["copy", "refresh"], "below": "recommendations", "refreshCallbackCalls": 1, "refreshCallbackArguments": []},
+        {"visibleActions": ["refresh"], "below": "recommendations"},
+        {"visibleActions": []},
+        {"visibleActions": ["copy"], "below": "recommendations", "copyCallbackCalls": 1, "copyCallbackArguments": [], "defaultClipboardWrites": 0},
+        {"visibleActions": []}
+      ]
+    }
+  },
+  {
+    "id": "A-05",
+    "input": {
+      "operation": "property-press",
+      "reply": {
+        "replyKey": "reply-property-press",
+        "phase": "completed",
+        "content": "",
+        "thinkingMessages": [],
+        "propertyRecommendations": [
+          {
+            "id": "rec-invalid", "apartmentId": "apt-01", "unitId": "", "roomtypeId": "", "source": "unit",
+            "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+            "price": "0", "areaMin": null, "areaMax": null, "match": null,
+            "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+          },
+          {
+            "id": "rec-unit", "apartmentId": "apt-01", "unitId": "unit-01", "roomtypeId": "", "source": "unit",
+            "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+            "price": "3000", "areaMin": null, "areaMax": null, "match": null,
+            "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+          },
+          {
+            "id": "rec-roomtype", "apartmentId": "apt-01", "unitId": "", "roomtypeId": "roomtype-01", "source": "roomtype",
+            "apartmentName": "示例公寓", "roomTypeName": "两居", "address": "", "district": "",
+            "price": "4500", "areaMin": null, "areaMax": null, "match": null,
+            "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+          }
+        ]
+      },
+      "cases": [
+        {"tapCardIndex": 0, "messageId": "assistant-message-01", "hasPropertyCallback": true},
+        {"tapCardIndex": 1, "hasPropertyCallback": true},
+        {"tapCardIndex": 0, "hasPropertyCallback": false}
+      ]
+    },
+    "expected": {
+      "cases": [
+        {
+          "visibleRecommendationCount": 2,
+          "propertyCallbackCalls": 1,
+          "propertyCallbackEvent": {
+            "recommendation": {
+              "id": "rec-unit", "apartmentId": "apt-01", "unitId": "unit-01", "roomtypeId": "", "source": "unit",
+              "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+              "price": "3000", "areaMin": null, "areaMax": null, "match": null,
+              "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+            },
+            "cardIndex": 0,
+            "messageId": "assistant-message-01"
+          }
+        },
+        {
+          "visibleRecommendationCount": 2,
+          "propertyCallbackCalls": 1,
+          "propertyCallbackEvent": {
+            "recommendation": {
+              "id": "rec-roomtype", "apartmentId": "apt-01", "unitId": "", "roomtypeId": "roomtype-01", "source": "roomtype",
+              "apartmentName": "示例公寓", "roomTypeName": "两居", "address": "", "district": "",
+              "price": "4500", "areaMin": null, "areaMax": null, "match": null,
+              "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+            },
+            "cardIndex": 1
+          }
+        },
+        {"visibleRecommendationCount": 2, "propertyCallbackCalls": 0}
+      ]
+    }
+  },
+  {
+    "id": "A-06",
+    "input": {
+      "operation": "list",
+      "baseRecommendation": {
+        "id": "", "apartmentId": "", "source": "", "unitId": "", "roomtypeId": "",
+        "apartmentName": "", "roomTypeName": "", "address": "", "district": "",
+        "price": "0", "areaMin": null, "areaMax": null, "match": null,
+        "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+      },
+      "itemOverrides": [
+        {"id": "old", "source": "unit", "unitId": "u1", "apartmentId": "a1"},
+        {"id": "other", "source": "unit", "unitId": "u2", "apartmentId": "a1"},
+        {"id": "type", "source": "roomtype", "roomtypeId": "u1"},
+        {"id": "invalid", "source": "unit", "unitId": "", "roomtypeId": "r1"},
+        {"id": "unknown", "source": "building", "unitId": "u3"},
+        {"id": "fourth", "source": "unit", "unitId": "u4"},
+        {"id": "overflow", "source": "unit", "unitId": "u5"},
+        {"id": "new", "source": " unit ", "unitId": " u1 ", "apartmentId": "a1"}
+      ]
+    },
+    "expected": {"visibleIds": ["new", "other", "type", "fourth"]}
+  },
+  {
+    "id": "A-07",
+    "input": {
+      "operation": "list",
+      "content": "仍可阅读的正文",
+      "items": [{
+        "id": "invalid", "apartmentId": "", "source": "roomtype", "unitId": "u1", "roomtypeId": "",
+        "apartmentName": "", "roomTypeName": "", "address": "", "district": "",
+        "price": "0", "areaMin": null, "areaMax": null, "match": null,
+        "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+      }]
+    },
+    "expected": {"visibleIds": [], "visibleContent": "仍可阅读的正文", "visibleActions": ["copy"]}
+  },
+  {
+    "id": "A-16",
+    "input": {
+      "operation": "markdown-links",
+      "surfaces": [
+        {"location": "body", "thinkingExpanded": false},
+        {"location": "body", "thinkingExpanded": true},
+        {"location": "thinking-history", "thinkingExpanded": true}
+      ],
+      "links": [
+        "https://aiolihomes.com/",
+        "https://dev-api.aiolihomes.com/",
+        "https://example.com/",
+        "http://aiolihomes.com/",
+        "tel:02155550101",
+        "mailto:hello@example.com",
+        "app://pages/unit-detail/index?unitId=unit-demo-01",
+        "app://pages/login/index"
+      ]
+    },
+    "expected": {
+      "thinkingExpandedBySurface": [false, true, true],
+      "taro": [
+        {"action": "copy", "value": "https://aiolihomes.com/"},
+        {"action": "copy", "value": "https://dev-api.aiolihomes.com/"},
+        {"action": "copy", "value": "https://example.com/"},
+        {"action": "copy", "value": "http://aiolihomes.com/"},
+        {"action": "copy", "value": "02155550101"},
+        {"action": "copy", "value": "hello@example.com"},
+        {"action": "navigate", "value": "pages/unit-detail/index?unitId=unit-demo-01"},
+        {"action": "ignore"}
+      ],
+      "flutter": [
+        {"action": "open-external", "value": "https://aiolihomes.com/"},
+        {"action": "open-external", "value": "https://dev-api.aiolihomes.com/"},
+        {"action": "ignore"},
+        {"action": "ignore"},
+        {"action": "ignore"},
+        {"action": "ignore"},
+        {"action": "ignore"},
+        {"action": "ignore"}
+      ]
+    }
+  },
+  {
+    "id": "A-18",
+    "input": {
+      "operation": "card-exposure",
+      "viewport": {"x": 0, "y": 0, "width": 320, "height": 250},
+      "cardFace": {"width": 300, "height": 200},
+      "shadowInsets": {"top": 10, "right": 16, "bottom": 10, "left": 0},
+      "steps": [
+        {"listener": "first", "x": -152, "y": 10, "sessionSwitching": false},
+        {"listener": "first", "x": -150, "y": -2, "sessionSwitching": false},
+        {"listener": "first", "x": -150, "y": 10, "sessionSwitching": false},
+        {"listener": "first", "x": -152, "y": 10, "sessionSwitching": false},
+        {"listener": "first", "x": -100, "y": 10, "sessionSwitching": false},
+        {"listener": "after-switch", "x": -100, "y": 10, "sessionSwitching": true},
+        {"listener": "after-switch", "x": -100, "y": 10, "sessionSwitching": false}
+      ]
+    },
+    "expected": {
+      "visibleCardAreaByStep": [29600, 29700, 30000, 29600, 40000, 40000, 40000],
+      "reportedByStep": [false, false, true, false, false, false, true],
+      "event": "chat_property_card_exposure"
+    }
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "id": "A-06",
+    "input": {
+      "operation": "card",
+      "dictionaries": {
+        "certification": [
+          {"key": "aioli", "label": "蜗里认证", "sortOrder": 1},
+          {"key": "premium", "label": "精品房源", "sortOrder": 2}
+        ]
+      },
+      "items": [
+        {
+          "apartment_name": " 虹桥公寓 ",
+          "room_type_name": "阳光大床房",
+          "room_number": " A-1201 ",
+          "images": [" https://example.com/first.jpg ", "https://example.com/second.jpg"],
+          "certification_level": ["aioli"]
+        },
+        {"title": "旧标题", "roomNumber": "101", "certificationLevel": ["premium"]},
+        {"apartmentName": "虹桥公寓"}
+      ]
+    },
+    "expected": [
+      {"title": "虹桥公寓 · 阳光大床房 · A-1201", "coverUrl": "https://example.com/first.jpg", "certLabel": "蜗里认证"},
+      {"title": "公寓名称待确认 · 房型名称待确认 · 101", "coverUrl": null, "certLabel": null},
+      {"title": "虹桥公寓 · 房型名称待确认 · 房间号待确认"}
+    ]
+  },
+  {
+    "id": "A-07",
+    "input": {
+      "operation": "card",
+      "dictionaries": {
+        "unitType": [{"key": "loft", "label": "LOFT"}, {"key": "flat", "label": "平层"}],
+        "orientation": [{"key": "south", "label": "南"}, {"key": "east", "label": "东"}]
+      },
+      "items": [
+        {"match": " EXACT ", "bedroom": 2, "hall": 1, "washroom": 1, "unit_type": ["loft", "flat", "missing"], "area": 59, "orientation": ["south", "east"]},
+        {"source": "roomtype", "match": "near", "bedroom": 1, "washroom": 1, "area": 59, "orientation": ["south", "east"]},
+        {"highlights": ["补充标签一", "补充标签二", "补充标签三", "补充标签四", "补充标签五", "补充标签六"]},
+        {"match": "unknown", "highlights": "近地铁", "features": ["近地铁"]}
+      ]
+    },
+    "expected": [
+      {"tagTexts": ["精准匹配", "2室1厅1卫", "LOFT/平层", "59㎡", "南"]},
+      {"tagTexts": ["相近推荐", "1室1卫", "户型暂未确认", "59㎡", "南/东"]},
+      {"tagTexts": ["房型结构暂未确认", "户型暂未确认", "面积暂未确认", "朝向暂未确认", "补充标签一", "补充标签二", "补充标签三", "补充标签四", "补充标签五", "补充标签六"]},
+      {"tagTexts": ["房型结构暂未确认", "户型暂未确认", "面积暂未确认", "朝向暂未确认"]}
+    ]
+  },
+  {
+    "id": "A-08",
+    "input": {
+      "operation": "card",
+      "items": [
+        {"price": 3500.125, "price_unit": "month"},
+        {"price": "5000 - 3500.0"},
+        {"price": "3500-3500"},
+        {"price": "0-3500"},
+        {"price": "0-0"},
+        {"price": "3500.001-3500.002"},
+        {"price": "0.001-3500"},
+        {"price": "0.001-0.002"},
+        {"price": "3500abc"},
+        {"price": "3500-4000-5000"},
+        {"price": "-3500"},
+        {"price": "3e3"},
+        {"price": null}
+      ]
+    },
+    "expected": [
+      {"rent": {"amount": "3500.13", "unit": "元/月", "pending": null}},
+      {"rent": {"amount": "3500-5000", "unit": "元/月", "pending": null}},
+      {"rent": {"amount": "3500", "unit": "元/月", "pending": null}},
+      {"rent": {"amount": "3500", "unit": "元/月", "pending": null}},
+      {"rent": {"amount": null, "unit": null, "pending": "租金暂未确认"}},
+      {"rent": {"amount": "3500", "unit": "元/月", "pending": null}},
+      {"rent": {"amount": "3500", "unit": "元/月", "pending": null}},
+      {"rent": {"amount": null, "unit": null, "pending": "租金暂未确认"}},
+      {"rent": {"amount": null, "unit": null, "pending": "租金暂未确认"}},
+      {"rent": {"amount": null, "unit": null, "pending": "租金暂未确认"}},
+      {"rent": {"amount": null, "unit": null, "pending": "租金暂未确认"}},
+      {"rent": {"amount": null, "unit": null, "pending": "租金暂未确认"}},
+      {"rent": {"amount": null, "unit": null, "pending": "租金暂未确认"}}
+    ]
+  },
+  {
+    "id": "A-09",
+    "input": {
+      "operation": "card",
+      "items": [
+        {"area": "65㎡-59.5平方米"},
+        {"area": {"min": 65, "max": 59}},
+        {"areaMin": "50", "area_max": 70, "area": 10},
+        {"areaMin": 0, "area": "59-65"},
+        {"area": "0-65"},
+        {"area": "59-"},
+        {"area": "59--65"},
+        {"area": "-30㎡"},
+        {"area": "30abc"}
+      ]
+    },
+    "expected": [
+      {"areaMin": 59.5, "areaMax": 65, "areaLabel": "59-65㎡"},
+      {"areaMin": 59, "areaMax": 65, "areaLabel": "59-65㎡"},
+      {"areaMin": 50, "areaMax": 70, "areaLabel": "50-70㎡"},
+      {"areaMin": 59, "areaMax": 65, "areaLabel": "59-65㎡"},
+      {"areaMin": 65, "areaMax": 65, "areaLabel": "65㎡"},
+      {"areaMin": null, "areaMax": null, "areaLabel": "面积暂未确认"},
+      {"areaMin": null, "areaMax": null, "areaLabel": "面积暂未确认"},
+      {"areaMin": null, "areaMax": null, "areaLabel": "面积暂未确认"},
+      {"areaMin": null, "areaMax": null, "areaLabel": "面积暂未确认"}
+    ]
+  },
+  {
+    "id": "A-10",
+    "input": {
+      "operation": "card",
+      "items": [
+        {"district": "浦东新区", "address": "张江路 88 号"},
+        {"district": "浦东新区", "address": "浦东新区张江路 88 号"},
+        {"district": "310115", "address": ""},
+        {"district": "310115", "address": "张江路 88 号"},
+        {"region": ["上海市", "浦东新区"], "location": "旧地点", "address": "张江路 88 号"}
+      ]
+    },
+    "expected": [
+      {"address": "浦东新区 · 张江路 88 号"},
+      {"address": "浦东新区张江路 88 号"},
+      {"address": "地址待确认"},
+      {"address": "张江路 88 号"},
+      {"address": "张江路 88 号"}
+    ]
+  },
+  {
+    "id": "A-11",
+    "input": {
+      "operation": "card",
+      "items": [
+        {
+          "places": [
+            "无效条目",
+            {"name": "人民广场", "meters": 6800, "driving_minutes": "22", "transitMinutes": 35},
+            {"name": "", "meters": 800, "drivingMinutes": -1},
+            {"name": "第三处", "meters": 100}
+          ]
+        },
+        {"places": [{"name": "公司", "meters": null, "transitMinutes": 15.7}]},
+        {"distance": "800", "time": "15", "geometry": [{"kind": "distance", "name": "公司", "meters": 800}]}
+      ]
+    },
+    "expected": [
+      {
+        "trip": [
+          {"destination": "人民广场", "distance": "6.8 km", "modes": [{"kind": "driving", "text": "约 22 分钟"}, {"kind": "transit", "text": "约 35 分钟"}]},
+          {"destination": "目的地待确认", "distance": "800 m", "modes": [{"kind": "driving", "text": "待确认"}, {"kind": "transit", "text": "待确认"}]}
+        ]
+      },
+      {
+        "trip": [
+          {"destination": "公司", "distance": "· 距离待确认", "modes": [{"kind": "driving", "text": "待确认"}, {"kind": "transit", "text": "约 16 分钟"}]}
+        ]
+      },
+      {"trip": []}
+    ]
+  },
+  {
+    "id": "A-12",
+    "input": {
+      "operation": "district-cache",
+      "item": {"district": " 310115 ", "address": "张江路 88 号"},
+      "cacheSnapshots": [{}, {"310115": "浦东新区"}]
+    },
+    "expected": {"addresses": ["张江路 88 号", "浦东新区 · 张江路 88 号"]}
+  }
+]

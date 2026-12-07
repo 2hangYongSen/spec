@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RecommendationPayload",
+  "description": "实时回复 properties 与历史 rentals 共用的原始推荐条目。这里只约束可接收的字段形状，来源和主键的可展示性由房源推荐功能判断。",
+  "type": "object",
+  "properties": {
+    "id": { "$ref": "#/$defs/identifier", "description": "推荐条目标识，兼容 _id。" },
+    "_id": { "$ref": "#/$defs/identifier" },
+    "source": { "$ref": "#/$defs/text", "description": "推荐来源。当前支持 unit 与 roomtype。" },
+    "unitId": { "$ref": "#/$defs/identifier", "description": "单元标识，兼容 unit_id。" },
+    "unit_id": { "$ref": "#/$defs/identifier" },
+    "roomtypeId": { "$ref": "#/$defs/identifier", "description": "房型标识，兼容 roomtype_id。" },
+    "roomtype_id": { "$ref": "#/$defs/identifier" },
+    "apartmentId": { "$ref": "#/$defs/identifier", "description": "公寓标识，兼容 apartment_id。" },
+    "apartment_id": { "$ref": "#/$defs/identifier" },
+    "apartmentName": { "$ref": "#/$defs/text", "description": "公寓名，兼容 apartment_name。" },
+    "apartment_name": { "$ref": "#/$defs/text" },
+    "roomTypeName": { "$ref": "#/$defs/text", "description": "房型名，兼容 room_type_name。" },
+    "room_type_name": { "$ref": "#/$defs/text" },
+    "roomNumber": { "$ref": "#/$defs/text", "description": "房间号，兼容 room_number。" },
+    "room_number": { "$ref": "#/$defs/text" },
+    "address": { "$ref": "#/$defs/text", "description": "详细地址。" },
+    "district": { "$ref": "#/$defs/identifier", "description": "区县名称或区划代码。" },
+    "price": { "$ref": "#/$defs/numberOrText", "description": "报价，支持数字、单值文本和区间文本。" },
+    "priceUnit": { "$ref": "#/$defs/text", "description": "计价单位，兼容 price_unit。" },
+    "price_unit": { "$ref": "#/$defs/text" },
+    "area": {
+      "description": "面积，支持数字、单值或区间文本、上下限对象。文本可带面积单位。",
+      "anyOf": [
+        { "$ref": "#/$defs/numberOrText" },
+        { "$ref": "#/$defs/areaBounds" }
+      ]
+    },
+    "areaMin": { "$ref": "#/$defs/numberOrText", "description": "显式面积下限，兼容 area_min。" },
+    "area_min": { "$ref": "#/$defs/numberOrText" },
+    "areaMax": { "$ref": "#/$defs/numberOrText", "description": "显式面积上限，兼容 area_max。" },
+    "area_max": { "$ref": "#/$defs/numberOrText" },
+    "bedroom": { "$ref": "#/$defs/numberOrText", "description": "卧室数量。" },
+    "hall": { "$ref": "#/$defs/numberOrText", "description": "厅的数量。" },
+    "washroom": { "$ref": "#/$defs/numberOrText", "description": "卫生间数量。" },
+    "kitchen": { "$ref": "#/$defs/numberOrText", "description": "厨房数量。" },
+    "unitType": { "$ref": "#/$defs/codes", "description": "房型户型字典编码，兼容 unit_type。" },
+    "unit_type": { "$ref": "#/$defs/codes" },
+    "orientation": { "$ref": "#/$defs/codes", "description": "朝向字典编码。" },
+    "certificationLevel": { "$ref": "#/$defs/codes", "description": "认证等级字典编码，兼容 certification_level。" },
+    "certification_level": { "$ref": "#/$defs/codes" },
+    "match": { "$ref": "#/$defs/text", "description": "匹配档位，例如 exact 或 near。" },
+    "highlights": {
+      "type": ["array", "null"],
+      "description": "补充标签文案。",
+      "items": { "type": "string" }
+    },
+    "images": {
+      "type": ["array", "null"],
+      "description": "房源图列表，按服务端顺序。",
+      "items": {
+        "oneOf": [
+          { "type": "string", "description": "图片 URL。" },
+          {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+              "url": { "type": "string" },
+              "id": { "$ref": "#/$defs/identifier" },
+              "_id": { "$ref": "#/$defs/identifier" }
+            }
+          }
+        ]
+      }
+    },
+    "places": {
+      "type": ["array", "null"],
+      "description": "目的地距离和通勤数据。",
+      "items": { "$ref": "#/$defs/place" }
+    }
+  },
+  "$defs": {
+    "text": { "type": ["string", "null"] },
+    "identifier": { "type": ["string", "number", "null"] },
+    "numberOrText": { "type": ["number", "string", "null"] },
+    "codes": { "type": ["string", "array", "null"], "items": { "type": "string" } },
+    "areaBounds": {
+      "type": "object",
+      "properties": {
+        "min": { "$ref": "#/$defs/numberOrText" },
+        "max": { "$ref": "#/$defs/numberOrText" },
+        "areaMin": { "$ref": "#/$defs/numberOrText" },
+        "areaMax": { "$ref": "#/$defs/numberOrText" },
+        "area_min": { "$ref": "#/$defs/numberOrText" },
+        "area_max": { "$ref": "#/$defs/numberOrText" }
+      }
+    },
+    "place": {
+      "type": "object",
+      "properties": {
+        "name": { "$ref": "#/$defs/text", "description": "目的地名称。" },
+        "meters": { "$ref": "#/$defs/numberOrText", "description": "直线距离，单位为米。" },
+        "drivingMinutes": { "$ref": "#/$defs/numberOrText", "description": "开车时间，单位为分钟。兼容 driving_minutes。" },
+        "driving_minutes": { "$ref": "#/$defs/numberOrText" },
+        "transitMinutes": { "$ref": "#/$defs/numberOrText", "description": "公共交通时间，单位为分钟。兼容 transit_minutes。" },
+        "transit_minutes": { "$ref": "#/$defs/numberOrText" }
+      }
+    }
+  }
+}

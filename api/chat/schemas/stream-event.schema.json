@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "实时聊天 SSE 事件",
+  "description": "默认流协议中每帧 data 解码后的 JSON 对象。客户端兼容输入单列在事件说明中。",
+  "type": "object",
+  "required": ["type"],
+  "oneOf": [
+    {
+      "description": "开始处理并提供会话标识。小程序兼容 sessionId。",
+      "required": ["session_id"],
+      "properties": {
+        "type": { "const": "start" },
+        "session_id": { "type": "string" },
+        "message": { "type": "string" }
+      }
+    },
+    {
+      "description": "思考或过程提示。小程序对 thinking 事件也兼容 data。",
+      "required": ["message"],
+      "properties": {
+        "type": { "enum": ["thinking", "info"] },
+        "message": { "type": "string" }
+      }
+    },
+    {
+      "description": "本帧候选房源，可以多次收到。小程序在 properties 不是数组时兼容 data 数组。",
+      "required": ["properties", "count"],
+      "properties": {
+        "type": { "const": "properties" },
+        "properties": {
+          "type": "array",
+          "items": { "$ref": "./recommendation-payload.schema.json" }
+        },
+        "count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    {
+      "description": "回复完成。小程序兼容正文 content、answer、data，也会读取旧载荷的 properties 和 toolResults 或 tool_results。",
+      "required": ["response", "session_id", "title"],
+      "properties": {
+        "type": { "const": "complete" },
+        "response": { "type": "string" },
+        "session_id": { "type": "string" },
+        "title": { "type": "string" }
+      }
+    },
+    {
+      "description": "流内业务失败，当前流结束。",
+      "required": ["message", "code"],
+      "properties": {
+        "type": { "const": "error" },
+        "message": { "type": "string" },
+        "code": { "type": "string" }
+      }
+    }
+  ]
+}

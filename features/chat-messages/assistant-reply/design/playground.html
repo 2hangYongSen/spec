@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 回复流转评审</title>
+  <link rel="stylesheet" href="playground.css">
+  <script src="preview-data.js" defer></script>
+  <script src="playground.js" defer></script>
+</head>
+<body>
+  <main class="playground">
+    <header class="playground-header">
+      <h1>AI 回复流转评审</h1>
+      <a href="preview.html">查看单态基准</a>
+    </header>
+    <nav class="scenario-buttons" aria-label="播放场景">
+      <button type="button" data-scenario="complete" aria-pressed="true" disabled>正常完成</button>
+      <button type="button" data-scenario="stop" aria-pressed="false" disabled>停止后返回</button>
+      <button type="button" data-scenario="recovery" aria-pressed="false" disabled>回前台恢复</button>
+    </nav>
+    <div class="step-controls">
+      <p class="step-status" role="status">加载预览中</p>
+      <div role="group" aria-label="播放控制">
+        <button type="button" id="previous-step" disabled>上一步</button>
+        <button type="button" id="toggle-playback" disabled>播放</button>
+        <button type="button" id="next-step" disabled>下一步</button>
+      </div>
+    </div>
+    <iframe class="bubble-stage" title="AI 回复气泡预览" allow="clipboard-write *"></iframe>
+  </main>
+</body>
+</html>

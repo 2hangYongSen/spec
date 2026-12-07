@@ -1,0 +1,245 @@
+{
+  "baseRecommendation": {
+    "id": "recommendation-01", "apartmentId": "apartment-01",
+    "unitId": "unit-01", "roomtypeId": "", "source": "unit",
+    "apartmentName": "", "roomTypeName": "", "address": "", "district": "",
+    "price": "0", "areaMin": null, "areaMax": null, "match": null,
+    "unitType": [], "orientation": [], "certificationLevel": [],
+    "highlights": [], "images": [], "places": []
+  },
+  "cases": [
+    {
+      "id": "A-06", "name": "完整房源生成完整 CardView",
+      "input": {
+        "recommendation": {
+          "apartmentName": " 示例公寓 ", "roomTypeName": " 阳光大床房 ", "roomNumber": " 101 ",
+          "district": "310115", "address": "张江路 88 号", "price": "3500-5000",
+          "bedroom": 1, "hall": 0, "washroom": 1, "kitchen": 1,
+          "areaMin": 59.5, "areaMax": 65, "match": "exact",
+          "certificationLevel": ["aioli"], "unitType": ["loft"], "orientation": ["south"],
+          "highlights": ["带阳台"],
+          "images": [{"url": "https://example.com/first.jpg"}, {"url": "https://example.com/second.jpg"}],
+          "places": [{"name": "张江站", "meters": 800, "drivingMinutes": 12, "transitMinutes": 18}]
+        },
+        "dictionaries": {
+          "certification": [{"key": "aioli", "label": "蜗里认证"}],
+          "unitType": [{"key": "loft", "label": "LOFT"}],
+          "orientation": [{"key": "south", "label": "南"}],
+          "districtNames": {"310115": "浦东新区"}
+        }
+      },
+      "expected": {
+        "coverUrl": "https://example.com/first.jpg",
+        "certLabel": "蜗里认证",
+        "title": "示例公寓 · 阳光大床房 · 101",
+        "tags": [
+          {"kind": "exact", "text": "精准匹配"},
+          {"kind": "fixed", "text": "1室1卫1厨"},
+          {"kind": "fixed", "text": "LOFT"},
+          {"kind": "fixed", "text": "59-65㎡"},
+          {"kind": "fixed", "text": "南"},
+          {"kind": "extra", "text": "带阳台"}
+        ],
+        "address": "浦东新区 · 张江路 88 号",
+        "trip": [{
+          "destination": "张江站", "distance": "800 m",
+          "modes": [{"kind": "driving", "text": "约 12 分钟"}, {"kind": "transit", "text": "约 18 分钟"}]
+        }],
+        "rent": {"amount": "3500-5000", "unit": "元/月", "pending": null}
+      }
+    },
+    {
+      "id": "A-06", "name": "只有房号且认证为其他等级",
+      "input": {
+        "recommendation": {"roomNumber": " 101 ", "certificationLevel": ["premium", "none", "uncertified", "AIOLI"]},
+        "dictionaries": {"certification": [
+          {"key": "premium", "label": "精品房源"}, {"key": "none", "label": "蜗里认证"},
+          {"key": "uncertified", "label": "蜗里认证"}, {"key": "aioli", "label": "蜗里认证"}
+        ]}
+      },
+      "expected": {
+        "coverUrl": null, "certLabel": null, "title": "公寓名称待确认 · 房型名称待确认 · 101",
+        "tags": [
+          {"kind": "fixed", "text": "房型结构暂未确认"},
+          {"kind": "fixed", "text": "户型暂未确认"},
+          {"kind": "fixed", "text": "面积暂未确认"},
+          {"kind": "fixed", "text": "朝向暂未确认"}
+        ],
+        "address": "地址待确认", "trip": [],
+        "rent": {"amount": null, "unit": null, "pending": "租金暂未确认"}
+      }
+    },
+    {
+      "id": "A-06", "name": "只有公寓名",
+      "input": {"recommendation": {"apartmentName": "示例公寓", "roomNumber": "  "}},
+      "expected": {"title": "示例公寓 · 房型名称待确认 · 房间号待确认"}
+    },
+    {
+      "id": "A-06", "name": "只有房型名",
+      "input": {"recommendation": {"roomTypeName": "阳光大床房", "roomNumber": null, "certificationLevel": ["aioli"]}},
+      "expected": {"title": "公寓名称待确认 · 阳光大床房 · 房间号待确认", "certLabel": null}
+    },
+    {
+      "id": "A-06", "name": "单元的三个标题字段均缺失",
+      "input": {"recommendation": {}},
+      "expected": {"title": "公寓名称待确认 · 房型名称待确认 · 房间号待确认"}
+    },
+    {
+      "id": "A-06", "name": "房型推荐缺房间号时省略第三段",
+      "input": {"recommendation": {"source": " roomtype ", "unitId": "", "roomtypeId": "roomtype-01", "roomTypeName": "阳光大床房"}},
+      "expected": {"title": "公寓名称待确认 · 阳光大床房"}
+    },
+    {
+      "id": "A-06", "name": "房型推荐标题只取公寓名称和房型名称",
+      "input": {
+        "recommendation": {
+          "source": "roomtype", "unitId": "", "roomtypeId": "roomtype-01",
+          "apartmentName": "示例公寓", "roomTypeName": "阳光大床房", "roomNumber": "101"
+        }
+      },
+      "expected": {"title": "示例公寓 · 阳光大床房"}
+    },
+    {
+      "id": "A-07", "name": "房型的标签按优先级排列，字典去重保序",
+      "input": {
+        "recommendation": {
+          "source": " roomtype ", "unitId": "", "roomtypeId": "roomtype-01", "match": "near",
+          "orientation": ["unknown", " SOUTH ", "east", "S"], "unitType": ["flat", "unknown", "LOFT"],
+          "highlights": ["带飘窗", "可养猫", "独厨独卫", "带阳台", "有健身房", "可短租"]
+        },
+        "dictionaries": {
+          "unitType": [{"key": "flat", "label": "平层"}, {"key": "LoFt", "label": "LOFT"}],
+          "orientation": [{"key": "south", "label": " 南 "}, {"key": "S", "label": "南"}, {"key": "east", "label": "东"}]
+        }
+      },
+      "expected": {"tags": [
+        {"kind": "near", "text": "相近推荐"},
+        {"kind": "fixed", "text": "房型结构暂未确认"},
+        {"kind": "fixed", "text": "平层/LOFT"},
+        {"kind": "fixed", "text": "面积暂未确认"},
+        {"kind": "fixed", "text": "南/东"},
+        {"kind": "extra", "text": "带飘窗"},
+        {"kind": "extra", "text": "可养猫"},
+        {"kind": "extra", "text": "独厨独卫"},
+        {"kind": "extra", "text": "带阳台"},
+        {"kind": "extra", "text": "有健身房"},
+        {"kind": "extra", "text": "可短租"}
+      ]}
+    },
+    {
+      "id": "A-07", "name": "单元展示首个可识别朝向和未知户型的占位",
+      "input": {
+        "recommendation": {"orientation": ["unknown", "east", "south"], "unitType": ["unknown"]},
+        "dictionaries": {
+          "unitType": [{"key": "loft", "label": "LOFT"}],
+          "orientation": [{"key": "south", "label": "南"}, {"key": "east", "label": "东"}]
+        }
+      },
+      "expected": {"tags": [
+        {"kind": "fixed", "text": "房型结构暂未确认"},
+        {"kind": "fixed", "text": "户型暂未确认"},
+        {"kind": "fixed", "text": "面积暂未确认"},
+        {"kind": "fixed", "text": "东"}
+      ]}
+    },
+    {
+      "id": "A-07", "name": "房型信息全缺时生成四颗占位标签",
+      "input": {"recommendation": {"source": "roomtype", "unitId": "", "roomtypeId": "roomtype-01"}},
+      "expected": {"tags": [
+        {"kind": "fixed", "text": "房型结构暂未确认"},
+        {"kind": "fixed", "text": "户型暂未确认"},
+        {"kind": "fixed", "text": "面积暂未确认"},
+        {"kind": "fixed", "text": "朝向暂未确认"}
+      ]}
+    },
+    {
+      "id": "A-08", "name": "小数金额保留最多两位",
+      "input": {"recommendation": {"price": "3500.125"}},
+      "expected": {"rent": {"amount": "3500.13", "unit": "元/月", "pending": null}}
+    },
+    {
+      "id": "A-08", "name": "金额区间零端收敛成单值",
+      "input": {"recommendation": {"price": "0-3500"}},
+      "expected": {"rent": {"amount": "3500", "unit": "元/月", "pending": null}}
+    },
+    {
+      "id": "A-08", "name": "金额区间等值收敛成单值",
+      "input": {"recommendation": {"price": "3500-3500"}},
+      "expected": {"rent": {"amount": "3500", "unit": "元/月", "pending": null}}
+    },
+    {
+      "id": "A-08", "name": "全零区间展示租金占位",
+      "input": {"recommendation": {"price": "0-0"}},
+      "expected": {"rent": {"amount": null, "unit": null, "pending": "租金暂未确认"}}
+    },
+    {
+      "id": "A-08", "name": "区间两端舍入后相同则显示单值",
+      "input": {"recommendation": {"price": "3500.001-3500.002"}},
+      "expected": {"rent": {"amount": "3500", "unit": "元/月", "pending": null}}
+    },
+    {
+      "id": "A-08", "name": "区间一端舍入为零时显示另一端",
+      "input": {"recommendation": {"price": "0.001-3500"}},
+      "expected": {"rent": {"amount": "3500", "unit": "元/月", "pending": null}}
+    },
+    {
+      "id": "A-08", "name": "区间两端均舍入为零时显示占位",
+      "input": {"recommendation": {"price": "0.001-0.002"}},
+      "expected": {"rent": {"amount": null, "unit": null, "pending": "租金暂未确认"}}
+    },
+    {
+      "id": "A-09", "name": "面积等值按单值截去小数",
+      "input": {"recommendation": {"areaMin": 59.9, "areaMax": 59.9}},
+      "expected": {"tags": [
+        {"kind": "fixed", "text": "房型结构暂未确认"},
+        {"kind": "fixed", "text": "户型暂未确认"},
+        {"kind": "fixed", "text": "59㎡"},
+        {"kind": "fixed", "text": "朝向暂未确认"}
+      ]}
+    },
+    {
+      "id": "A-10", "name": "详细地址已包含区名",
+      "input": {"recommendation": {"district": "浦东新区", "address": " 浦东新区张江路 88 号 "}},
+      "expected": {"address": "浦东新区张江路 88 号"}
+    },
+    {
+      "id": "A-10", "name": "只有可读区名",
+      "input": {"recommendation": {"district": " 浦东新区 "}},
+      "expected": {"address": "浦东新区"}
+    },
+    {
+      "id": "A-10", "name": "未知区县代码且没有详细地址",
+      "input": {"recommendation": {"district": "310115"}},
+      "expected": {"address": "地址待确认"}
+    },
+    {
+      "id": "A-11", "name": "仅取前两处通勤地点，每项独立格式化",
+      "input": {
+        "recommendation": {"places": [
+          {"name": "人民广场", "meters": 1000, "drivingMinutes": 0, "transitMinutes": 15.7},
+          {"name": "", "meters": null, "drivingMinutes": null, "transitMinutes": 8},
+          {"name": "第三处", "meters": 800, "drivingMinutes": 5, "transitMinutes": 12}
+        ]}
+      },
+      "expected": {"trip": [
+        {"destination": "人民广场", "distance": "1.0 km",
+         "modes": [{"kind": "driving", "text": "约 0 分钟"}, {"kind": "transit", "text": "约 16 分钟"}]},
+        {"destination": "目的地待确认", "distance": "· 距离待确认",
+         "modes": [{"kind": "driving", "text": "待确认"}, {"kind": "transit", "text": "约 8 分钟"}]}
+      ]}
+    },
+    {
+      "id": "A-12", "name": "缓存更新前使用详细地址",
+      "input": {"recommendation": {"district": " 310115 ", "address": "张江路 88 号"}, "dictionaries": {"districtNames": {}}},
+      "expected": {"address": "张江路 88 号"}
+    },
+    {
+      "id": "A-12", "name": "缓存更新后组合区名和详细地址",
+      "input": {
+        "recommendation": {"district": " 310115 ", "address": "张江路 88 号"},
+        "dictionaries": {"districtNames": {"310115": " 浦东新区 "}}
+      },
+      "expected": {"address": "浦东新区 · 张江路 88 号"}
+    }
+  ]
+}

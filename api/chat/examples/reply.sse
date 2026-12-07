@@ -1,0 +1,10 @@
+data: {"type":"start","session_id":"session-demo-01","message":"已收到请求，正在处理…"}
+
+data: {"type":"thinking","message":"正在查找张江附近的房源"}
+
+: ping
+
+data: {"type":"properties","count":1,"properties":[{"id":"rec-demo-01","source":"unit","unit_id":"unit-demo-01","apartment_name":"示例公寓","room_type_name":"阳光大床房","room_number":"101","price":"5000-3500.0","area":"59.5-65㎡","district":"310115","address":"张江路 88 号","match":"exact","places":[{"name":"张江站","meters":800,"driving_minutes":"12","transitMinutes":18}]}]}
+
+data: {"type":"complete","response":"找到一套可以查看的房源。","session_id":"session-demo-01","title":"张江找房"}
+

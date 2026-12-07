@@ -1,0 +1,40 @@
+[
+  {
+    "id": "A-01", "name": "认证精确匹配、去重和过滤", "operation": "resolveCertifications",
+    "input": [
+      ["premium", "aioli", "aioli", "AIOLI", "none", "uncertified", "unknown", "rejected", "empty"],
+      [
+        { "key": "aioli", "label": "蜗里认证", "sortOrder": 1 },
+        { "key": "aioli", "label": "重复词条", "sortOrder": 0 },
+        { "key": "premium", "label": "精品房源", "sortOrder": 2 },
+        { "key": "none", "label": "无认证", "sortOrder": 0 },
+        { "key": "uncertified", "label": "无认证", "sortOrder": 0 },
+        { "key": "rejected", "label": "房源未认证", "sortOrder": 0 },
+        { "key": "empty", "label": "", "sortOrder": 0 }
+      ]
+    ],
+    "expected": [
+      { "key": "aioli", "label": "蜗里认证", "sortOrder": 1 },
+      { "key": "premium", "label": "精品房源", "sortOrder": 2 }
+    ]
+  },
+  {
+    "id": "A-02", "name": "同排序值保留输入顺序，缺省按 999 排序", "operation": "resolveCertifications",
+    "input": [
+      ["fallback", "second", "first", "later"],
+      [
+        { "key": "first", "label": "认证甲", "sortOrder": 1 },
+        { "key": "second", "label": "认证乙", "sortOrder": 1 },
+        { "key": "fallback", "label": "认证丙" },
+        { "key": "later", "label": "认证丁", "sortOrder": 1000 }
+      ]
+    ],
+    "expected": [
+      { "key": "second", "label": "认证乙", "sortOrder": 1 },
+      { "key": "first", "label": "认证甲", "sortOrder": 1 },
+      { "key": "fallback", "label": "认证丙" },
+      { "key": "later", "label": "认证丁", "sortOrder": 1000 }
+    ]
+  },
+  { "id": "A-02", "name": "字典无匹配认证", "operation": "resolveCertifications", "input": [["aioli"], []], "expected": [] }
+]

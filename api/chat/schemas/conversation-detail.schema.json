@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "会话详情响应",
+  "description": "按数据库 ID 读取历史和按会话标识读取快照共用的服务端详情对象。客户端的通用网络层另外兼容 code/data 封装。",
+  "$comment": "参考 server@341c229 的 ConversationDetailResponseDto。Swagger 快照未列出的分页和推荐字段来自 ConversationService.formatConversationDetailResponse。",
+  "type": "object",
+  "required": ["id", "title", "messageCount", "status", "createdAt", "updatedAt", "messages", "totalMessages", "hasMore"],
+  "properties": {
+    "id": { "type": "string", "description": "对话数据库 ID。" },
+    "title": { "type": "string", "description": "对话标题。" },
+    "userId": { "type": "string", "description": "已绑定账户的用户 ID。匿名对话可省略。" },
+    "sessionId": { "type": ["string", "null"], "description": "关联的实时会话标识。" },
+    "messageCount": { "type": "integer", "minimum": 0, "description": "对话摘要中的消息总数。" },
+    "status": { "enum": ["active", "archived", "deleted", "canceled"], "description": "会话状态。" },
+    "summary": { "type": ["string", "null"], "description": "对话摘要。" },
+    "tags": { "type": "array", "items": { "type": "string" }, "description": "对话标签。" },
+    "pinned": { "type": "boolean", "description": "对话是否置顶。" },
+    "lastActiveAt": { "$ref": "#/$defs/timestamp", "description": "对话最后活跃时间。" },
+    "createdAt": { "$ref": "#/$defs/timestamp", "description": "对话创建时间。" },
+    "updatedAt": { "$ref": "#/$defs/timestamp", "description": "对话更新时间。" },
+    "lastMessage": {
+      "type": "object",
+      "description": "有消息时返回对话末条消息摘要。",
+      "required": ["role", "content", "createdAt"],
+      "properties": {
+        "role": { "$ref": "#/$defs/messageRole" },
+        "content": { "type": "string" },
+        "createdAt": { "$ref": "#/$defs/timestamp" }
+      }
+    },
+    "metadata": { "type": ["object", "null"], "description": "对话级元数据，如使用的模型和工具。" },
+    "messages": {
+      "type": "array",
+      "description": "本页消息，按创建时间由早到晚排列，可以为空。",
+      "items": { "$ref": "#/$defs/message" }
+    },
+    "totalMessages": { "type": "integer", "minimum": 0, "description": "整个对话中的消息数。" },
+    "hasMore": { "type": "boolean", "description": "本页之前是否还有更早的消息。" }
+  },
+  "$defs": {
+    "timestamp": { "type": "string", "format": "date-time" },
+    "messageRole": { "enum": ["user", "assistant", "system"] },
+    "message": {
+      "type": "object",
+      "required": ["id", "role", "content", "createdAt"],
+      "properties": {
+        "id": { "type": "string", "description": "消息 ID。" },
+        "role": { "$ref": "#/$defs/messageRole", "description": "消息角色。" },
+        "content": { "type": "string", "description": "消息正文，可以为空串。" },
+        "createdAt": { "$ref": "#/$defs/timestamp", "description": "创建时间。该页最早消息的时间可以作为下一次分页的 before。" },
+        "audio": { "type": ["object", "null"], "description": "消息关联的音频附件。" },
+        "markCorrect": { "type": "boolean", "description": "这条消息是否被手动标注为正确。" },
+        "rentals": {
+          "type": "array",
+          "description": "当前服务端写入助手消息的房源推荐列表，可以为空。",
+          "items": { "$ref": "./recommendation-payload.schema.json" }
+        },
+        "thinkings": {
+          "type": "array",
+          "description": "当前服务端写入助手消息的思考历史，可以为空。",
+          "items": { "type": "string" }
+        },
+        "metadata": {
+          "type": ["object", "null"],
+          "description": "消息元数据，可包含旧助手消息字段。",
+          "properties": {
+            "propertyRecommendations": {
+              "type": ["array", "null"],
+              "description": "旧版推荐列表。",
+              "items": { "$ref": "./recommendation-payload.schema.json" }
+            },
+            "thinkingMessages": {
+              "type": ["array", "null"],
+              "description": "旧版思考历史。",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

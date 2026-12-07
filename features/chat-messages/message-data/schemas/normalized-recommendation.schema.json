@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NormalizedRecommendation",
+  "description": "实时回复、历史消息和会话快照共用的归一化房源。推荐列表用它判断可展示性，单卡结合字典把它转换为 CardView。客户端模型可保留各自的扩展字段。",
+  "type": "object",
+  "required": [
+    "id", "apartmentId", "unitId", "roomtypeId", "source",
+    "apartmentName", "roomTypeName", "address", "district",
+    "price", "areaMin", "areaMax", "unitType", "orientation",
+    "certificationLevel", "match", "highlights", "images", "places"
+  ],
+  "properties": {
+    "id": { "type": "string", "description": "推荐条目标识。" },
+    "apartmentId": { "type": "string", "description": "公寓标识。" },
+    "unitId": { "type": "string", "description": "单元标识。" },
+    "roomtypeId": { "type": "string", "description": "房型标识。" },
+    "source": { "type": "string", "description": "房源来源标识。" },
+    "apartmentName": { "type": "string", "description": "公寓名称。缺失时为空字符串。" },
+    "roomTypeName": { "type": "string", "description": "房型名称。缺失时为空字符串。" },
+    "roomNumber": { "type": ["string", "null"], "description": "可选的房号。缺失时可省略或为 null。" },
+    "address": { "type": "string", "description": "详细地址。缺失时为空字符串。" },
+    "district": { "type": "string", "description": "区县名称或区划代码。缺失时为空字符串。" },
+    "price": { "type": "string", "description": "归一化后的单值或区间金额。缺失或非法值为字符串 0。" },
+    "areaMin": { "$ref": "#/$defs/area", "description": "面积下限，单位为平方米。" },
+    "areaMax": { "$ref": "#/$defs/area", "description": "面积上限，单位为平方米。" },
+    "bedroom": { "$ref": "#/$defs/roomCount", "description": "卧室数量。" },
+    "hall": { "$ref": "#/$defs/roomCount", "description": "厅的数量。" },
+    "washroom": { "$ref": "#/$defs/roomCount", "description": "卫生间数量。" },
+    "kitchen": { "$ref": "#/$defs/roomCount", "description": "厨房数量。" },
+    "unitType": { "$ref": "#/$defs/stringList", "description": "房型户型字典编码。" },
+    "orientation": { "$ref": "#/$defs/stringList", "description": "朝向字典编码。" },
+    "certificationLevel": { "$ref": "#/$defs/stringList", "description": "认证字典编码。" },
+    "match": { "enum": ["exact", "near", null], "description": "匹配档位。无已知档位时为 null。" },
+    "highlights": { "$ref": "#/$defs/stringList", "description": "按输入顺序保留的补充标签文案。" },
+    "images": {
+      "type": "array",
+      "description": "按输入顺序保留的房源图。",
+      "items": { "$ref": "#/$defs/image" }
+    },
+    "places": {
+      "type": "array",
+      "description": "按输入顺序保留的通勤目的地。",
+      "items": { "$ref": "#/$defs/place" }
+    }
+  },
+  "$defs": {
+    "area": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "roomCount": { "type": ["integer", "null"] },
+    "stringList": { "type": "array", "items": { "type": "string" } },
+    "image": {
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "minLength": 1, "description": "去掉首尾空白后的图片 URL。" },
+        "id": { "type": ["string", "null"], "description": "可选的图片标识。" }
+      }
+    },
+    "place": {
+      "type": "object",
+      "required": ["name", "meters", "drivingMinutes", "transitMinutes"],
+      "properties": {
+        "name": { "type": "string", "description": "目的地名称。缺失时为空字符串。" },
+        "meters": { "$ref": "#/$defs/placeMeasure", "description": "直线距离，单位为米。" },
+        "drivingMinutes": { "$ref": "#/$defs/placeMeasure", "description": "开车时间，单位为分钟。" },
+        "transitMinutes": { "$ref": "#/$defs/placeMeasure", "description": "公共交通时间，单位为分钟。" }
+      }
+    },
+    "placeMeasure": { "type": ["number", "null"], "minimum": 0 }
+  }
+}

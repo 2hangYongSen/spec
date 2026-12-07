@@ -1,0 +1,56 @@
+post:
+  operationId: streamChatReply
+  summary: 发送消息并接收实时回复
+  description: |
+    使用 Accept 为 text/event-stream 的 HTTP POST 请求。首轮省略 sessionId，收到 start.session_id 后保存，后续轮次沿用。
+    以空行分帧，data 行中的 UTF-8 JSON 由 type 区分，冒号开头的注释为心跳。网络块可只包含半个事件。
+    complete 表示成功结束，error 表示流内业务失败。连接中断沿用客户端现有的恢复流程。此处定义默认流协议。
+    Core 使用 X-Latitude、X-Longitude 和 X-City 请求头作为 IP 定位回退。客户端授权定位时使用请求体 geo。
+    旧客户端使用 split=true 接收 chunk 正文事件，此模式需同时传 streamVersion=2 才会发送 complete。
+    当前双端使用默认模式，并通过 Authorization 请求头传递凭证。Core 还兼容旧请求体里的 Authorization 或 authorization。
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ./schemas/stream-request.schema.json
+        examples:
+          firstTurn:
+            externalValue: ./examples/reply-request.json
+  responses:
+    '200':
+      description: SSE 文本流。x-sse-event-schema 指向每帧 data 解码后的结构。
+      content:
+        text/event-stream:
+          schema:
+            type: string
+          x-sse-event-schema: ./schemas/stream-event.schema.json
+          examples:
+            reply:
+              externalValue: ./examples/reply.sse
+    '400':
+      description: 请求数据或消息内容缺失。
+      content: &chatError
+        application/json:
+          schema:
+            type: object
+            required:
+              - error
+            properties:
+              error:
+                type: string
+    '403':
+      description: 身份或会话归属校验失败。
+      content: *chatError
+    '409':
+      description: 请求标识发生幂等冲突。
+      content: *chatError
+    '500':
+      description: 建流前服务发生异常。
+      content: *chatError
+  x-source:
+    revision: core@3a81a5f
+    files:
+      - src/apis/chat.py
+      - src/service/chat/request.py
+      - src/service/chat/events.py

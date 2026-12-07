@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "生成实时回复请求",
+  "type": "object",
+  "required": ["message"],
+  "properties": {
+    "message": { "type": "string", "pattern": "\\S", "description": "当前用户输入。去掉首尾空白后需有内容。" },
+    "messages": {
+      "type": "array",
+      "description": "小程序仍会附送的兼容消息列表。当前 Core 使用顶层 message，Flutter 省略此列表。",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "content", "timestamp"],
+        "properties": {
+          "id": { "type": "string" },
+          "role": { "type": "string" },
+          "content": { "type": "string" },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "audio": { "$ref": "#/$defs/audio" }
+        }
+      }
+    },
+    "sessionId": { "type": "string", "description": "继续已有会话时传入 start 分配的标识。兼容 session_id。" },
+    "session_id": { "type": "string" },
+    "requestId": { "type": "string", "description": "参与幂等检查的请求标识。兼容 request_id。" },
+    "request_id": { "type": "string" },
+    "userId": { "type": "string", "description": "客户端用户声明。登录身份由服务端从凭证取得。" },
+    "deviceId": { "type": "string", "description": "设备标识。兼容 device_id。" },
+    "device_id": { "type": "string" },
+    "socketId": { "type": "string", "description": "定向推送推荐追问使用的连接标识。兼容 socket_id。" },
+    "socket_id": { "type": "string" },
+    "audio": { "$ref": "#/$defs/audio" },
+    "geo": {
+      "type": "object",
+      "description": "用户授权后可携带定位。",
+      "properties": {
+        "lat": { "type": "number", "description": "纬度。" },
+        "lng": { "type": "number", "description": "经度。" },
+        "acc": { "type": "number", "description": "定位精度。" },
+        "provider": {
+          "type": "string",
+          "description": "客户端声明的坐标系。小程序发送 GCJ02，Flutter 发送 WGS84。当前 Core 直接把 lng 和 lat 交给逆地理解析，未按 provider 分支转换。",
+          "examples": ["GCJ02", "WGS84"]
+        }
+      }
+    },
+    "fromSuggestion": { "type": "boolean", "description": "从推荐追问发起时为 true。兼容 from_suggestion。" },
+    "from_suggestion": { "type": "boolean", "deprecated": true },
+    "suggestionText": { "type": "string", "description": "从推荐追问发起时携带原文。兼容 suggestion_text。" },
+    "suggestion_text": { "type": "string", "deprecated": true }
+  },
+  "$defs": {
+    "audio": {
+      "type": "object",
+      "description": "语音附件。",
+      "properties": {
+        "url": { "type": "string" },
+        "duration": { "type": "number" },
+        "asr": { "type": "boolean" },
+        "resend": { "type": "number" },
+        "task": { "type": "string" }
+      }
+    }
+  }
+}

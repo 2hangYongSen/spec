@@ -1,0 +1,12 @@
+{
+  "message": "推荐张江附近的房源",
+  "requestId": "request-demo-01",
+  "messages": [
+    {
+      "id": "user-demo-01",
+      "role": "user",
+      "content": "推荐张江附近的房源",
+      "timestamp": "2026-12-03T08:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+openapi: 3.1.0
+info:
+  title: 聊天 API
+  version: 1.0.0
+  description: AI 回复房源推荐试点涉及的客户端网关接口。paths 已包含 /api，base URL 取当前环境的网关根地址。
+paths:
+  /api/core/chat:
+    $ref: ./stream-reply.yaml
+  /api/ai/conversations/session/{sessionId}:
+    $ref: ./get-session-snapshot.yaml
+  /api/ai/conversations/{id}:
+    $ref: ./get-conversation.yaml
+security:
+  - {}
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

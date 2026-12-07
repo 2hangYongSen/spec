@@ -1,0 +1,72 @@
+get:
+  operationId: AiController_getConversationById
+  summary: 按对话 ID 读取历史消息
+  description: |
+    打开历史对话时读取最近一页。向上加载更早消息时，用当前最早一条消息的 createdAt 作为 before。
+    路径中的 id 为对话数据库 ID。实时聊天分配的 sessionId 用于快照接口。
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: 对话数据库 ID。
+      schema:
+        type: string
+    - name: limit
+      in: query
+      required: false
+      description: 每页消息数。
+      schema:
+        type: integer
+        default: 20
+    - name: before
+      in: query
+      required: false
+      description: 只取早于此时间的消息。传入时优先于 offset。
+      schema:
+        type: string
+        format: date-time
+    - name: offset
+      in: query
+      required: false
+      description: 未传 before 时，从最新消息向前跳过的条数。
+      schema:
+        type: integer
+        default: 0
+  responses:
+    '200':
+      description: 查询成功。消息按创建时间由早到晚排列，hasMore 表示是否有更早的消息。
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/conversation-detail.schema.json
+          examples:
+            conversation:
+              externalValue: ./examples/conversation.json
+    '400':
+      description: 对话 ID 无效或查询失败。
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/history-error.schema.json
+          examples:
+            invalidId:
+              value:
+                statusCode: 400
+                message: 无效的对话ID
+                error: Bad Request
+    '404':
+      description: 对话不存在。
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/history-error.schema.json
+          examples:
+            missing:
+              value:
+                statusCode: 404
+                message: 对话不存在
+                error: Not Found
+  x-source:
+    revision: server@341c229
+    swagger: swagger.json
+    notes: 分页参数按同修订的 ai.controller.ts 与 conversation.service.ts 补充。Swagger 快照只列出 id。

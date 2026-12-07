@@ -1,0 +1,195 @@
+body {
+  margin: 0;
+}
+
+.card,
+.card * {
+  box-sizing: border-box;
+}
+
+.card [hidden] {
+  display: none !important;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #ebe5f1;
+  border-radius: 21px;
+  background: #fff;
+  box-shadow: 0 5px 15px #35204b0c;
+  color: #201d26;
+  font: 15px/1.55 "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.photo {
+  position: relative;
+  background: #f3f0f7;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.85;
+  object-fit: cover;
+}
+
+.verified {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px 6px 9px;
+  border-radius: 0 0 12px 0;
+  background: linear-gradient(110deg, #7935e6, #a05afb);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.verified img {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 15px 16px;
+}
+
+.title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.tags span {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #f4edff;
+  color: #7439be;
+  font-size: 12px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.tags .base {
+  background: #f4f3f6;
+  color: #514d59;
+}
+
+.tags .match {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px;
+  background: #fff2c5;
+  color: #785500;
+  font-weight: 600;
+}
+
+.tags .exact {
+  background: #e2f6e9;
+  color: #216640;
+}
+
+.match img {
+  width: 14px;
+  height: 14px;
+}
+
+.location {
+  margin: 9px 0 0;
+  color: #655e6b;
+  font-size: 13px;
+}
+
+.location,
+.trip-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.location:has(+ .trip[hidden]) {
+  margin-bottom: 12px;
+}
+
+.trip {
+  margin: 10px 0 12px;
+  font-size: 13px;
+}
+
+.trip strong {
+  font-weight: 650;
+}
+
+.trip-stop + .trip-stop {
+  margin-top: 10px;
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.modes span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid #dfd6ed;
+  border-radius: 20px;
+  color: #56436b;
+  font-size: 12px;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px solid #eee9f3;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: #803bef;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+}
+
+.price small,
+.rent-pending {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}

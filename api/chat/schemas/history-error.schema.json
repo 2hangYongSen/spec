@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "历史会话 HTTP 错误",
+  "description": "Server 两条会话读取路由的 Nest HTTP 异常响应。",
+  "type": "object",
+  "required": ["statusCode", "message"],
+  "properties": {
+    "statusCode": { "type": "integer", "description": "与 HTTP 状态码一致。" },
+    "message": {
+      "type": ["string", "array"],
+      "items": { "type": "string" },
+      "description": "异常说明。参数校验失败也可能带多条消息。"
+    },
+    "error": { "type": "string", "description": "可选的错误类别，例如 Bad Request 或 Not Found。" }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "orion-spec",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:spec": "node --test",
+    "check:api": "node api/check.mjs",
+    "check:card-view": "node --test features/chat-messages/assistant-reply/property-recommendations/to-card-view.test.mjs",
+    "check:shared": "node --test _shared/capabilities.test.mjs"
+  },
+  "devDependencies": {
+    "@redocly/openapi-core": "2.64.1",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "yaml": "2.9.0"
+  }
+}

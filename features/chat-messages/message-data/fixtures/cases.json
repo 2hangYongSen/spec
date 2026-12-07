@@ -1,0 +1,264 @@
+[
+  {
+    "id": "A-13",
+    "input": {
+      "streamExample": "../../../../api/chat/examples/reply.sse",
+      "historyExample": "../../../../api/chat/examples/conversation.json",
+      "districtNames": {"310115": "浦东新区"}
+    },
+    "expected": {
+      "visibleKeys": ["unit:unit-demo-01"],
+      "price": "3500-5000",
+      "areaMin": 59.5,
+      "areaMax": 65,
+      "title": "示例公寓 · 阳光大床房 · 101",
+      "address": "浦东新区 · 张江路 88 号"
+    }
+  },
+  {
+    "id": "A-14",
+    "input": {
+      "historyMessages": [
+        {
+          "id": "legacy-only",
+          "role": "assistant",
+          "content": "旧消息",
+          "metadata": {"propertyRecommendations": [{"source": "unit", "unit_id": "old-unit"}]}
+        },
+        {
+          "id": "empty-rentals",
+          "role": "assistant",
+          "content": "有旧推荐",
+          "rentals": [],
+          "metadata": {"propertyRecommendations": [{"source": "unit", "unit_id": "old-unit"}]}
+        },
+        {
+          "id": "non-array-rentals",
+          "role": "assistant",
+          "content": "旧推荐仍然可用",
+          "rentals": {},
+          "metadata": {"propertyRecommendations": [{"source": "unit", "unit_id": "old-unit"}]}
+        },
+        {
+          "id": "invalid-rentals",
+          "role": "assistant",
+          "content": "当前没有有效房源",
+          "rentals": [{"source": "unit", "unit_id": ""}],
+          "metadata": {"propertyRecommendations": [{"source": "unit", "unit_id": "old-unit"}]}
+        },
+        {
+          "id": "mixed-rentals",
+          "role": "assistant",
+          "content": "保留正文和有效房源",
+          "thinkings": ["先按通勤筛选。"],
+          "rentals": [null, {"source": "unit", "unitId": "keep-unit"}, "坏条目"],
+          "metadata": {"propertyRecommendations": [{"source": "unit", "unit_id": "old-unit"}]}
+        },
+        {
+          "id": "malformed-rentals",
+          "role": "assistant",
+          "content": "保留正文，推荐已筛空",
+          "thinkings": ["正在比较租金。"],
+          "rentals": [null, "坏条目"],
+          "metadata": {"propertyRecommendations": [{"source": "unit", "unit_id": "old-unit"}]}
+        }
+      ]
+    },
+    "expected": {
+      "visibleKeysByMessage": [
+        ["unit:old-unit"],
+        ["unit:old-unit"],
+        ["unit:old-unit"],
+        [],
+        ["unit:keep-unit"],
+        []
+      ],
+      "retainedContentByMessage": ["旧消息", "有旧推荐", "旧推荐仍然可用", "当前没有有效房源", "保留正文和有效房源", "保留正文，推荐已筛空"],
+      "retainedThinkingsByMessage": [[], [], [], [], ["先按通勤筛选。"], ["正在比较租金。"]]
+    }
+  },
+  {
+    "id": "A-19",
+    "input": {
+      "streamEvents": [
+        {"type": "properties", "count": 1, "data": [{"unit_id": "legacy-missing"}]},
+        {"type": "properties", "count": 1, "properties": {}, "data": [{"source": null, "unit_id": "legacy-non-array"}]},
+        {"type": "properties", "count": 0, "properties": [], "data": [{"source": "unit", "unit_id": "ignore-empty"}]},
+        {"type": "properties", "count": 2, "properties": [null, {"source": "roomtype", "roomtype_id": "current"}], "data": [{"source": "unit", "unit_id": "ignore-current"}]},
+        {"type": "complete", "response": "找到推荐房源。", "session_id": "session-legacy", "title": "房源推荐"}
+      ]
+    },
+    "expected": {
+      "visibleKeys": ["unit:legacy-missing", "unit:legacy-non-array", "roomtype:current"],
+      "content": "找到推荐房源。"
+    }
+  },
+  {
+    "id": "A-20",
+    "input": {
+      "replyKey": "local-reply-01",
+      "streamedThinkingMessages": ["先按通勤筛选。", "再对照租金。"],
+      "baselineMessages": [
+        {"id": "assistant-previous", "role": "assistant", "content": "这是上一轮已经展示的正文。"}
+      ],
+      "waitingSnapshots": [
+        [],
+        [
+          {"id": "user-current", "role": "user", "content": "请继续找房。"},
+          {"id": "assistant-message-01", "role": "assistant", "content": " ", "thinkings": ["服务端暂存的思考。"]}
+        ],
+        [
+          {
+            "id": "assistant-message-01", "role": "assistant", "content": "",
+            "propertyRecommendations": [{
+              "id": "no-primary-key", "source": "unit", "unitId": "", "roomtypeId": "", "apartmentId": "",
+              "apartmentName": "", "roomTypeName": "", "address": "", "district": "",
+              "price": "0", "areaMin": null, "areaMax": null, "match": null,
+              "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+            }]
+          }
+        ]
+      ],
+      "finalMessage": {"id": "assistant-message-01", "role": "assistant"},
+      "cases": [
+        {
+          "content": "找到几套房源。",
+          "thinkings": ["先按通勤筛选。", "再对照租金。", "检查房屋配置。", "整理推荐顺序。"],
+          "propertyRecommendations": [
+            {
+              "id": "recovery-recommendation-1", "apartmentId": "apartment-01",
+              "unitId": "recovery-unit-1", "roomtypeId": "", "source": "unit",
+              "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+              "price": "0", "areaMin": null, "areaMax": null, "match": null,
+              "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+            },
+            {
+              "id": "recovery-recommendation-2", "apartmentId": "apartment-01",
+              "unitId": "recovery-unit-2", "roomtypeId": "", "source": "unit",
+              "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+              "price": "0", "areaMin": null, "areaMax": null, "match": null,
+              "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+            },
+            {
+              "id": "recovery-recommendation-3", "apartmentId": "apartment-01",
+              "unitId": "recovery-unit-3", "roomtypeId": "", "source": "unit",
+              "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+              "price": "0", "areaMin": null, "areaMax": null, "match": null,
+              "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+            },
+            {
+              "id": "recovery-recommendation-4", "apartmentId": "apartment-01",
+              "unitId": "recovery-unit-4", "roomtypeId": "", "source": "unit",
+              "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "张江路 88 号", "district": "310115",
+              "price": "0", "areaMin": null, "areaMax": null, "match": null,
+              "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+            }
+          ]
+        },
+        {
+          "content": "已整理好符合条件的房源。",
+          "propertyRecommendations": [
+            {
+              "id": "recovery-recommendation-1", "apartmentId": "apartment-01",
+              "unitId": "recovery-unit-1", "roomtypeId": "", "source": "unit",
+              "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+              "price": "0", "areaMin": null, "areaMax": null, "match": null,
+              "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+            }
+          ]
+        },
+        {"content": "正式正文。", "thinkings": ["服务端修订后的一条。"], "metadata": {"thinkingMessages": ["旧字段中的思考。"]}},
+        {"content": "正式正文。", "thinkings": ["修订第一条。", "修订第二条。"]},
+        {"content": "正式正文。", "thinkings": [], "metadata": {"thinkingMessages": ["旧字段中的思考。"]}},
+        {"content": "正式正文。", "thinkings": ["  "], "metadata": {"thinkingMessages": []}},
+        {
+          "content": "", "thinkings": [],
+          "propertyRecommendations": [{
+            "id": "only-card", "source": "roomtype", "roomtypeId": "r1", "unitId": "", "apartmentId": "",
+            "apartmentName": "", "roomTypeName": "", "address": "", "district": "",
+            "price": "0", "areaMin": null, "areaMax": null, "match": null,
+            "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+          }]
+        }
+      ]
+    },
+    "expected": {
+      "recovering": {
+        "replyKey": "local-reply-01",
+        "phase": "recovering",
+        "content": "",
+        "thinkingMessages": ["先按通勤筛选。", "再对照租金。"],
+        "propertyRecommendations": []
+      },
+      "completed": [
+        {
+          "replyKey": "local-reply-01",
+          "phase": "completed",
+          "messageId": "assistant-message-01",
+          "content": "找到几套房源。",
+          "thinkingMessages": ["先按通勤筛选。", "再对照租金。", "检查房屋配置。", "整理推荐顺序。"],
+          "propertyRecommendations": [
+            {
+              "id": "recovery-recommendation-1", "apartmentId": "apartment-01",
+              "unitId": "recovery-unit-1", "roomtypeId": "", "source": "unit",
+              "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+              "price": "0", "areaMin": null, "areaMax": null, "match": null,
+              "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+            },
+            {
+              "id": "recovery-recommendation-2", "apartmentId": "apartment-01",
+              "unitId": "recovery-unit-2", "roomtypeId": "", "source": "unit",
+              "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+              "price": "0", "areaMin": null, "areaMax": null, "match": null,
+              "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+            },
+            {
+              "id": "recovery-recommendation-3", "apartmentId": "apartment-01",
+              "unitId": "recovery-unit-3", "roomtypeId": "", "source": "unit",
+              "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+              "price": "0", "areaMin": null, "areaMax": null, "match": null,
+              "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+            },
+            {
+              "id": "recovery-recommendation-4", "apartmentId": "apartment-01",
+              "unitId": "recovery-unit-4", "roomtypeId": "", "source": "unit",
+              "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "张江路 88 号", "district": "310115",
+              "price": "0", "areaMin": null, "areaMax": null, "match": null,
+              "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+            }
+          ]
+        },
+        {
+          "replyKey": "local-reply-01",
+          "phase": "completed",
+          "messageId": "assistant-message-01",
+          "content": "已整理好符合条件的房源。",
+          "thinkingMessages": ["先按通勤筛选。", "再对照租金。"],
+          "propertyRecommendations": [
+            {
+              "id": "recovery-recommendation-1", "apartmentId": "apartment-01",
+              "unitId": "recovery-unit-1", "roomtypeId": "", "source": "unit",
+              "apartmentName": "示例公寓", "roomTypeName": "一居", "address": "", "district": "",
+              "price": "0", "areaMin": null, "areaMax": null, "match": null,
+              "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+            }
+          ]
+        },
+        {"replyKey": "local-reply-01", "phase": "completed", "messageId": "assistant-message-01", "content": "正式正文。", "thinkingMessages": ["服务端修订后的一条。"], "propertyRecommendations": []},
+        {"replyKey": "local-reply-01", "phase": "completed", "messageId": "assistant-message-01", "content": "正式正文。", "thinkingMessages": ["修订第一条。", "修订第二条。"], "propertyRecommendations": []},
+        {"replyKey": "local-reply-01", "phase": "completed", "messageId": "assistant-message-01", "content": "正式正文。", "thinkingMessages": ["旧字段中的思考。"], "propertyRecommendations": []},
+        {"replyKey": "local-reply-01", "phase": "completed", "messageId": "assistant-message-01", "content": "正式正文。", "thinkingMessages": ["先按通勤筛选。", "再对照租金。"], "propertyRecommendations": []},
+        {
+          "replyKey": "local-reply-01", "phase": "completed", "messageId": "assistant-message-01", "content": "",
+          "thinkingMessages": ["先按通勤筛选。", "再对照租金。"],
+          "propertyRecommendations": [{
+            "id": "only-card", "source": "roomtype", "roomtypeId": "r1", "unitId": "", "apartmentId": "",
+            "apartmentName": "", "roomTypeName": "", "address": "", "district": "",
+            "price": "0", "areaMin": null, "areaMax": null, "match": null,
+            "unitType": [], "orientation": [], "certificationLevel": [], "highlights": [], "images": [], "places": []
+          }]
+        }
+      ]
+    }
+  }
+]

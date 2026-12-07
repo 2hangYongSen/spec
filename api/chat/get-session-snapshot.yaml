@@ -1,0 +1,53 @@
+get:
+  operationId: AiController_findBySessionId
+  summary: 按会话标识读取快照
+  description: |
+    用于恢复当前会话或查询实时回复中断后的结果。成功时返回默认的最近一页，当前为 20 条。
+    从历史列表打开对话或加载更早消息时，使用按数据库 ID 读取历史的接口。
+  parameters:
+    - name: sessionId
+      in: path
+      required: true
+      description: 实时聊天 start 事件分配的会话标识。
+      schema:
+        type: string
+  responses:
+    '200':
+      description: 查到会话时返回详情。查无会话时返回提示对象，客户端视为空消息列表。
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: ./schemas/conversation-detail.schema.json
+              - type: object
+                required:
+                  - message
+                properties:
+                  message:
+                    type: string
+                    description: 查无会话提示。
+                not:
+                  required:
+                    - messages
+          examples:
+            conversation:
+              externalValue: ./examples/conversation.json
+            missing:
+              value:
+                message: 未找到对应的对话记录
+    '400':
+      description: 查询失败。
+      content:
+        application/json:
+          schema:
+            $ref: ./schemas/history-error.schema.json
+          examples:
+            lookupFailed:
+              value:
+                statusCode: 400
+                message: 查找对话失败
+                error: Bad Request
+  x-source:
+    revision: server@341c229
+    swagger: swagger.json
+    notes: Swagger 快照声明查无会话为 404，同修订的 AiController.findBySessionId 实际返回 HTTP 200 和提示对象。
